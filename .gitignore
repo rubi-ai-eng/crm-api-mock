@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# uv / venv
+.venv/
+venv/
+
+# SQLite (dev DBs)
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Tools / IDE
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Worktrees (per workspace convention)
+.worktrees/

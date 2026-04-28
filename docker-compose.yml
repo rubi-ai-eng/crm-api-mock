@@ -1,0 +1,27 @@
+services:
+  mock-api:
+    build: .
+    image: rubi-takehome-mock:latest
+    container_name: rubi-takehome-mock
+    environment:
+      MOCK_API_KEY: demo-key-123
+      ADMIN_TOKEN: admin-token-456
+      DATABASE_URL: sqlite:////data/mock.db
+      RATE_LIMIT_PROBABILITY: "0.05"
+      ERROR_5XX_PROBABILITY: "0.02"
+      RANDOM_SEED: "42"
+      LOG_LEVEL: INFO
+      PORT: "8000"
+    ports:
+      - "8001:8000"
+    volumes:
+      - mock-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/admin/health').read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  mock-data:
